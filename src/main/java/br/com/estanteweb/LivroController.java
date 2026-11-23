@@ -15,6 +15,8 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.server.ResponseStatusException;
 
+import jakarta.servlet.http.HttpSession;
+
 @Controller
 public class LivroController {
 
@@ -159,7 +161,11 @@ public class LivroController {
     }
 
     @GetMapping("/livros/{id}/editar")
-    public String formularioEditar(@PathVariable Long id, Model model) {
+    public String formularioEditar(@PathVariable Long id, HttpSession session, Model model) {
+        if (session.getAttribute("usuarioLogado") == null) {
+            return "redirect:/login";
+        }
+
         Livro livro = buscarOu404(id);
         model.addAttribute("id", livro.getId());
         model.addAttribute("titulo", livro.getTitulo());
@@ -175,7 +181,12 @@ public class LivroController {
             @RequestParam String autor,
             @RequestParam int ano,
             @RequestParam double preco,
+            HttpSession session,
             Model model) {
+
+        if (session.getAttribute("usuarioLogado") == null) {
+            return "redirect:/login";
+        }
 
         buscarOu404(id);
 

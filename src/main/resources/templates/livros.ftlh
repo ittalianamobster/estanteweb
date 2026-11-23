@@ -8,6 +8,9 @@
 <body>
     <#include "cabecalho.ftlh">
         <h1>Acervo EstanteWeb</h1>
+        <#if usuarioLogado??>
+            <p><a href="/livros/novo">Cadastrar novo livro</a></p>
+        </#if>
 
         <#if livros?size==0>
             <p>Nenhum livro no acervo no momento</p>
