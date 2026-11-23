@@ -6,7 +6,7 @@
         <form method="post" action="/logout" style="display: inline;">
             <button type="submit">Sair</button>
         </form>
-    <#else>
-        <a href="/login">Entrar</a>
+        <#else>
+            <a href="/login">Entrar</a>
     </#if>
 </header>
