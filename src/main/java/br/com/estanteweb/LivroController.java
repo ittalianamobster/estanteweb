@@ -51,12 +51,17 @@ public class LivroController {
     }
 
     @GetMapping("/livros/html")
-    public String listarLivrosHtml(@RequestParam(required = false) String ordem, Model model) {
-        if (ordem == null) {
+    public String listarLivrosHtml(@RequestParam(required = false) String q,
+            @RequestParam(required = false) String ordem,
+            Model model) {
+        if (q != null && !q.isBlank()) {
+            model.addAttribute("livros", repository.buscarPorTitulo(q));
+        } else if (ordem == null) {
             model.addAttribute("livros", repository.listarTodos());
         } else {
             model.addAttribute("livros", repository.listarOrdenadoPor(ordem));
         }
+        model.addAttribute("q", q);
         return "livros";
     }
 

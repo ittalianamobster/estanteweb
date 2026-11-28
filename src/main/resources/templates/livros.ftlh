@@ -8,6 +8,12 @@
 <body>
     <#include "cabecalho.ftlh">
         <h1>Acervo EstanteWeb</h1>
+
+        <form method="get" action="/livros/html">
+            <input type="text" name="q" placeholder="Buscar por título">
+            <button type="submit">Buscar</button>
+        </form>
+
         <#if usuarioLogado??>
             <p><a href="/livros/novo">Cadastrar novo livro</a></p>
         </#if>

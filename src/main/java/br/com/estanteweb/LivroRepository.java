@@ -99,4 +99,20 @@ public class LivroRepository {
         }
         return livros;
     }
+
+    public List<Livro> buscarPorTitulo(String termo) {
+        if (termo == null || termo.isBlank()) {
+            return listarTodos();
+        }
+
+        String sql = "SELECT * FROM livro WHERE titulo LIKE ?";
+        String padrao = "%" + termo.trim() + "%";
+        List<Map<String, Object>> linhas = jdbcTemplate.queryForList(sql, padrao);
+
+        List<Livro> livros = new ArrayList<>();
+        for (Map<String, Object> linha : linhas) {
+            livros.add(Livro.deMap(linha));
+        }
+        return livros;
+    }
 }
