@@ -35,12 +35,12 @@ public class SugestaoRepository {
         List<Object> parametros = new ArrayList<>();
 
         if (nomeCliente != null && !nomeCliente.isBlank()) {
-            sql.append(" AND nome_cliente LIKE ?");
-            parametros.add("%" + nomeCliente.trim() + "%");
+            sql.append(" AND nome_cliente LIKE ? ESCAPE '\\\\'");
+            parametros.add("%" + escaparCuringas(nomeCliente.trim()) + "%");
         }
         if (livroSugerido != null && !livroSugerido.isBlank()) {
-            sql.append(" AND livro_sugerido LIKE ?");
-            parametros.add("%" + livroSugerido.trim() + "%");
+            sql.append(" AND livro_sugerido LIKE ? ESCAPE '\\\\'");
+            parametros.add("%" + escaparCuringas(livroSugerido.trim()) + "%");
         }
 
         List<Map<String, Object>> linhas = jdbcTemplate.queryForList(sql.toString(), parametros.toArray());
@@ -50,5 +50,11 @@ public class SugestaoRepository {
             sugestoes.add(Sugestao.deMap(linha));
         }
         return sugestoes;
+    }
+
+    private String escaparCuringas(String texto) {
+        return texto.replace("\\", "\\\\")
+                .replace("%", "\\%")
+                .replace("_", "\\_");
     }
 }
