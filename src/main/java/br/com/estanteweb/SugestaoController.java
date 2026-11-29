@@ -20,8 +20,8 @@ public class SugestaoController {
 
     @PostMapping("/sugestoes")
     public String receberSugestao(@RequestParam String nomeCliente,
-                                    @RequestParam String livroSugerido,
-                                    Model model) {
+            @RequestParam String livroSugerido,
+            Model model) {
         if (nomeCliente.isBlank() || livroSugerido.isBlank()) {
             model.addAttribute("erro", "Nome e livro sugerido não podem ficar em branco.");
             model.addAttribute("nomeCliente", nomeCliente);
@@ -34,9 +34,14 @@ public class SugestaoController {
     }
 
     @GetMapping("/sugestoes")
-    public String listarSugestoes(@RequestParam(required = false) Boolean enviada, Model model) {
-        model.addAttribute("sugestoes", repository.listarTodas());
+    public String listarSugestoes(@RequestParam(required = false) Boolean enviada,
+            @RequestParam(required = false) String nomeCliente,
+            @RequestParam(required = false) String livroSugerido,
+            Model model) {
+        model.addAttribute("sugestoes", repository.buscar(nomeCliente, livroSugerido));
         model.addAttribute("enviada", enviada);
+        model.addAttribute("nomeCliente", nomeCliente);
+        model.addAttribute("livroSugerido", livroSugerido);
         return "sugestoes";
     }
 }

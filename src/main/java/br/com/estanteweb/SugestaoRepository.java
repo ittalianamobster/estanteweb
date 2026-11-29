@@ -29,4 +29,26 @@ public class SugestaoRepository {
         }
         return sugestoes;
     }
+
+    public List<Sugestao> buscar(String nomeCliente, String livroSugerido) {
+        StringBuilder sql = new StringBuilder("SELECT * FROM sugestao WHERE 1=1");
+        List<Object> parametros = new ArrayList<>();
+
+        if (nomeCliente != null && !nomeCliente.isBlank()) {
+            sql.append(" AND nome_cliente LIKE ?");
+            parametros.add("%" + nomeCliente.trim() + "%");
+        }
+        if (livroSugerido != null && !livroSugerido.isBlank()) {
+            sql.append(" AND livro_sugerido LIKE ?");
+            parametros.add("%" + livroSugerido.trim() + "%");
+        }
+
+        List<Map<String, Object>> linhas = jdbcTemplate.queryForList(sql.toString(), parametros.toArray());
+
+        List<Sugestao> sugestoes = new ArrayList<>();
+        for (Map<String, Object> linha : linhas) {
+            sugestoes.add(Sugestao.deMap(linha));
+        }
+        return sugestoes;
+    }
 }
