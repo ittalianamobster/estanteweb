@@ -115,4 +115,26 @@ public class LivroRepository {
         }
         return livros;
     }
+
+    public List<Livro> buscar(String termo, String autor) {
+        StringBuilder sql = new StringBuilder("SELECT * FROM livro WHERE 1=1");
+        List<Object> parametros = new ArrayList<>();
+
+        if (termo != null && !termo.isBlank()) {
+            sql.append(" AND titulo LIKE ?");
+            parametros.add("%" + termo.trim() + "%");
+        }
+        if (autor != null && !autor.isBlank()) {
+            sql.append(" AND autor LIKE ?");
+            parametros.add("%" + autor.trim() + "%");
+        }
+
+        List<Map<String, Object>> linhas = jdbcTemplate.queryForList(sql.toString(), parametros.toArray());
+
+        List<Livro> livros = new ArrayList<>();
+        for (Map<String, Object> linha : linhas) {
+            livros.add(Livro.deMap(linha));
+        }
+        return livros;
+    }
 }
